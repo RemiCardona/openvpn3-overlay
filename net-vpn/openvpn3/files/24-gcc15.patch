@@ -1,0 +1,25 @@
+From 1b2f04b2194b75389d9425156ef64112de19bc40 Mon Sep 17 00:00:00 2001
+From: David Sommerseth <davids@openvpn.net>
+Date: Wed, 12 Mar 2025 14:27:11 +0100
+Subject: [PATCH] log: Add missing cstdint header in logmetadata.hpp
+
+GCC-15 compplains about undefined uint32_t type, which is declared in
+the cstdint package.
+
+Signed-off-by: David Sommerseth <davids@openvpn.net>
+---
+ src/log/logmetadata.hpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/log/logmetadata.hpp b/src/log/logmetadata.hpp
+index 4031517..e067fa2 100644
+--- a/src/log/logmetadata.hpp
++++ b/src/log/logmetadata.hpp
+@@ -14,6 +14,7 @@
+ 
+ #pragma once
+ 
++#include <cstdint>
+ #include <memory>
+ #include <vector>
+ #include <sstream>
