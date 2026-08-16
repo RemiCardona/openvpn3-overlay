@@ -46,6 +46,8 @@ BDEPEND="${PYTHON_DEPS}
 
 PATCHES=(
 	"${FILESDIR}/27-meson-fmt-system.patch"
+	"${FILESDIR}/27-systemd-meson-option.patch"
+	"${FILESDIR}/27-disable-systemd-session-watcher.patch"
 )
 
 src_prepare() {
@@ -70,6 +72,16 @@ src_configure() {
 		-Dtest_programs=disabled
 		#-Dwrap_mode=nodownload
 	)
+	# pass on systemd USE flag as meson option
+	if use systemd; then
+	    emesonargs+=(
+		    -Duse_systemd=enabled
+	    )
+	else
+	    emesonargs+=(
+		    -Duse_systemd=disabled
+		)
+	fi
 	meson_src_configure
 }
 
