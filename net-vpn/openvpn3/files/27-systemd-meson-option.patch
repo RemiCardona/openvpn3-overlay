@@ -1,0 +1,11 @@
+--- a/meson_options.txt
++++ b/meson_options.txt
+@@ -98,6 +98,8 @@
+ #
+ option('dbus_policy_dir', type: 'string',
+        description: 'Override D-Bus policy directory')
++option('use_systemd', type: 'feature', value: 'disabled',
++       description: 'Enable installing systemd unit files.')
+ option('dbus_system_service_dir', type: 'string',
+        description: 'Override D-Bus system service directory')
+ option('systemd_system_unit_dir', type: 'string',
