@@ -74,6 +74,7 @@ src_test() {
 
 src_install() {
 	meson_src_install
+	python_fix_shebang "${ED}"/usr/{,s}bin/
 	python_optimize
 	keepdir /var/lib/openvpn3/configs
 }
