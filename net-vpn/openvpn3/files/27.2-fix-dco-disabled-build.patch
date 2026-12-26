@@ -1,0 +1,15 @@
+--- a/src/client/core-client-netcfg.hpp
++++ b/src/client/core-client-netcfg.hpp
+@@ -69,10 +69,12 @@
+         // Explicitly call cleanup
+         try
+         {
++#ifdef ENABLE_OVPNDCO
+             if (dco)
+             {
+                 dco.reset();
+             }
++#endif
+             if (device)
+             {
+                 device->Destroy();

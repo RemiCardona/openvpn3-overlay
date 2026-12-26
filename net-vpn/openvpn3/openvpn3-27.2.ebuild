@@ -47,6 +47,7 @@ BDEPEND="${PYTHON_DEPS}
 
 PATCHES=(
 	"${FILESDIR}/27-meson-fmt-system.patch"
+	"${FILESDIR}/27.2-fix-dco-disabled-build.patch"
 )
 
 src_prepare() {
